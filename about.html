@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Flow & Glow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .about { color: #462b32; line-height: 1.7; }
+
+        .about h1,
+        .about h2,
+        .about h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .about-section {
+            width: 94%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px 0 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(26px, 3.5vw, 36px);
+            color: #922e4b;
+            margin-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: "❀";
+            display: block;
+            font-size: 18px;
+            color: #e77794;
+            margin-top: 6px;
+        }
+
+        .section-intro {
+            max-width: 700px;
+            margin: 0 auto 28px;
+            text-align: center;
+            color: #75545c;
+        }
+
+        /* ---------- Hero ---------- */
+
+        .about-hero {
+            position: relative;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            background:
+                linear-gradient(rgba(146, 46, 75, 0.55), rgba(223, 99, 132, 0.45)),
+                url("https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1600") center / cover;
+            color: white;
+        }
+
+        .about-hero small {
+            letter-spacing: 3px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            margin: 10px 0;
+            line-height: 1.15;
+        }
+
+        .about-hero p { font-size: 20px; font-style: italic; }
+
+        /* ---------- Story ---------- */
+
+        .story {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1.5px solid #ffd0dc;
+            border-radius: 30px;
+            padding: 32px;
+            box-shadow: 0 8px 20px rgba(220, 120, 150, 0.08);
+            max-width: 900px;
+            margin: -45px auto 0;
+            position: relative;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .story p + p { margin-top: 14px; }
+
+        /* ---------- Philosophy ---------- */
+
+        .philosophy {
+            background: #fff3f6;
+            border-radius: 30px;
+            padding: 35px 30px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1.5px dashed #f8afc1;
+        }
+
+        .philosophy h2 { font-size: 30px; color: #922e4b; margin-bottom: 12px; }
+        .philosophy .heart { font-size: 26px; color: #e77794; }
+
+        /* ---------- Cards ---------- */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 26px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(220, 120, 150, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(220, 120, 150, 0.18);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+        }
+
+        .card h3 { font-size: 22px; color: #922e4b; margin-bottom: 8px; }
+        .card p { font-size: 15px; }
+
+        /* ---------- Studio / Online ---------- */
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .split-box {
+            border-radius: 28px;
+            padding: 30px;
+            border: 1.5px solid #f8afc1;
+        }
+
+        .split-box.studio { background: #fffafa; }
+        .split-box.online { background: #ffe8ef; }
+
+        .split-box .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: #df6384;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .split-box h3 { font-size: 23px; color: #922e4b; margin-bottom: 8px; }
+
+        /* ---------- Why choose us ---------- */
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .why {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 5px solid #e77794;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 6px 16px rgba(220, 120, 150, 0.08);
+        }
+
+        .why .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #e77794;
+            line-height: 1;
+        }
+
+        .why h3 { font-size: 19px; color: #922e4b; margin-bottom: 4px; }
+        .why p { font-size: 15px; }
+
+        /* ---------- Call to action ---------- */
+
+        .cta {
+            width: 94%;
+            max-width: 1100px;
+            margin: 55px auto 50px;
+            padding: 45px 25px;
+            text-align: center;
+            color: white;
+            border-radius: 34px;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+            box-shadow: 0 12px 28px rgba(223, 99, 132, 0.3);
+        }
+
+        .cta h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 10px; }
+        .cta p { max-width: 650px; margin: 0 auto; }
+
+        .cta-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px 35px;
+            margin: 22px 0;
+            font-weight: 600;
+        }
+
+        .cta-contact a { color: white; }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            padding: 14px 36px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .btn-light { background: white; color: #df6384; }
+        .btn-outline { border: 2px solid white; color: white; }
+
+        .btn:hover { opacity: 0.9; }
+
+        @media (max-width: 600px) {
+            .story { margin-top: -25px; padding: 24px 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="lotus">❀</span>
+            <div class="logo-text">
+                <h2>Flow & Glow</h2>
+                <p>Move easy, shine bright.”</p>
+            </div>
+        </a>
+
+         <nav class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="index.html#classes">Classes⌄</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="about.html">About Us</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="medical.html">Medical Files</a>
+
+        </nav>
+
+        <a href="signin.html" class="account-btn">
+            <span>♙</span>
+            My Account
+        </a>
+
+    </header>
+
+    <main class="about">
+
+        <!-- HERO -->
+
+        <section class="about-hero">
+            <div>
+                <small>ABOUT US</small>
+                <h1>About Flow & Glow</h1>
+                <p>Move easy, shine bright.</p>
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section class="about-section">
+            <div class="story">
+                <p>
+                    At Flow & Glow, we believe that taking care of your body shouldn't feel overwhelming or
+                    intimidating. Whether you are recovering from an injury, building core strength, or simply
+                    looking for a moment of calm in a busy week, we are here to help you move with confidence
+                    and feel your best.
+                </p>
+                <p>
+                    By bringing Pilates, Yoga, and Physical Therapy together under one roof, we offer a complete,
+                    supportive approach to movement and recovery—tailored to your body, your goals, and your schedule.
+                </p>
+            </div>
+        </section>
+
+        <!-- PHILOSOPHY -->
+
+        <section class="about-section">
+            <div class="philosophy">
+                <span class="heart">♡</span>
+                <h2>Our Philosophy</h2>
+                <p>
+                    Every body is different, and your wellness routine should adapt to you—not the other way around.
+                    We combine mindful movement with clinical expertise to bridge the gap between rehabilitation and
+                    everyday fitness. Whether you need targeted recovery or a revitalizing workout, our focus is on
+                    safe, sustainable progress that leaves you feeling stronger inside out.
+                </p>
+            </div>
+        </section>
+
+        <!-- WHAT WE OFFER -->
+
+        <section class="about-section">
+            <h2 class="section-title">What We Offer</h2>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-icon">♧</div>
+                    <h3>Pilates</h3>
+                    <p>Low-impact, controlled movement designed to build core strength, improve posture, and increase flexibility. Available in Mat, Reformer, beginner, and private formats.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">❀</div>
+                    <h3>Yoga</h3>
+                    <p>A harmonious blend of physical poses, breathwork, and mindfulness to support both physical vitality and mental calm from energizing to deeply relaxing restorative sessions.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">✚</div>
+                    <h3>Physical Therapy</h3>
+                    <p>Professional, one-on-one assessments and personalized rehabilitation plans to help you recover from injury, relieve pain, and restore healthy, pain-free movement.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- IN-STUDIO & ONLINE -->
+
+        <section class="about-section">
+            <h2 class="section-title">Wellness on Your Terms: In-Studio & Online</h2>
+            <p class="section-intro">
+                Life gets busy, and consistency is what brings results. That is why Flow & Glow gives you the
+                flexibility to practice wherever you feel most comfortable.
+            </p>
+
+            <div class="split">
+
+                <div class="split-box studio">
+                    <span class="tag">📍 On Site</span>
+                    <h3>In Our Studio</h3>
+                    <p>Experience hands-on guidance from our certified instructors and physical therapists, train on specialized Reformer equipment, and enjoy the energy of small group classes or private face-to-face sessions.</p>
+                </div>
+
+                <div class="split-box online">
+                    <span class="tag">▣ Online</span>
+                    <h3>Online From Anywhere</h3>
+                    <p>Stay on track from home or while traveling with live-streamed classes, an on-demand library of recorded workouts, virtual consultations, and personalized progress tracking.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+
+        <section class="about-section">
+            <h2 class="section-title">Why Choose Flow & Glow?</h2>
+
+            <div class="why-grid">
+
+                <div class="why">
+                    <span class="num">01</span>
+                    <div>
+                        <h3>Expert Guidance</h3>
+                        <p>Certified instructors and licensed physical therapists working together to keep your movement safe and effective.</p>
+                    </div>
+                </div>
+
+                <div class="why">
+                    <span class="num">02</span>
+                    <div>
+                        <h3>Personalized Care</h3>
+                        <p>Programs tailored to your fitness level, injury history, and personal wellness goals.</p>
+                    </div>
+                </div>
+
+                <div class="why">
+                    <span class="num">03</span>
+                    <div>
+                        <h3>Total Flexibility</h3>
+                        <p>Seamlessly switch between in-person studio visits and online sessions whenever your schedule demands.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- READY TO START -->
+
+        <section class="cta">
+            <h2>Ready to Start Moving?</h2>
+            <p>
+                Explore our class schedule, book an online or in-studio session, or reach out to our team
+                to find the right starting point for your body.
+            </p>
+
+            <div class="cta-contact">
+                <span>📞 Phone: 00000000</span>
+                <span>✉ Email: <a href="mailto:hello@flowandglowstudio.com">hello@flowandglowstudio.com</a></span>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="index.html#booking" class="btn btn-light">Book a Session</a>
+                <a href="index.html#classes" class="btn btn-outline">Explore Classes</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 WellMove. Move • Heal • Thrive.</p>
+    </footer>
+
+</body>
+
+</html>

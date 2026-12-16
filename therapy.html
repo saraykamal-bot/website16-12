@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapy | Flow & Glow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        .therapy { color: #462b32; line-height: 1.7; }
+        .therapy h1, .therapy h2, .therapy h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .wrap { width: 94%; max-width: 1100px; margin: 0 auto; }
+        .section { padding: 50px 0 5px; }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(26px, 3.8vw, 38px);
+            color: #922e4b;
+            margin-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: "❀";
+            display: block;
+            font-size: 18px;
+            color: #e77794;
+            margin-top: 6px;
+        }
+
+        .section-intro { text-align: center; max-width: 680px; margin: 0 auto 30px; color: #75545c; }
+
+        /* ---------- Buttons ---------- */
+
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 35px;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { opacity: 0.92; }
+        .btn-main { background: linear-gradient(135deg, #f18ca7, #df6384); color: white; }
+        .btn-light { background: white; color: #df6384; }
+        .btn-outline { border: 2px solid white; color: white; }
+
+        /* ---------- Hero ---------- */
+
+        .hero {
+            padding: 85px 20px 95px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(146, 46, 75, 0.68), rgba(223, 99, 132, 0.55)),
+                url("https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600") center / cover;
+        }
+
+        .hero small { letter-spacing: 3px; font-weight: 600; font-size: 13px; }
+        .hero h1 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.15; margin: 10px auto 14px; max-width: 800px; }
+        .hero p { max-width: 650px; margin: 0 auto 28px; font-size: 18px; opacity: 0.96; }
+        .hero .btn { margin: 5px; }
+
+        /* ---------- Intro card ---------- */
+
+        .intro-card {
+            max-width: 850px;
+            margin: -45px auto 0;
+            position: relative;
+            padding: 30px 34px;
+            text-align: center;
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 30px;
+            box-shadow: 0 12px 28px rgba(220, 120, 150, 0.14);
+            font-size: 17px;
+        }
+
+        /* ---------- Two journeys ---------- */
+
+        .journeys {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 26px;
+        }
+
+        .journey {
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 30px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 20px rgba(220, 120, 150, 0.08);
+        }
+
+        .journey.rehab { background: #fff3f6; }
+
+        .journey-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+
+        .badge {
+            flex: none;
+            width: 58px; height: 58px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; color: white; border-radius: 50%;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+        }
+
+        .journey h3 { font-size: 24px; color: #922e4b; line-height: 1.2; }
+
+        .point { padding: 14px 0 14px 18px; border-left: 3px solid #f8afc1; margin-bottom: 8px; }
+        .point:last-child { margin-bottom: 0; }
+        .point strong { display: block; color: #922e4b; margin-bottom: 2px; }
+        .point span { font-size: 15px; color: #6b4a52; }
+
+        /* ---------- What to expect ---------- */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .step {
+            text-align: center;
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 26px;
+            padding: 28px 22px;
+            box-shadow: 0 8px 20px rgba(220, 120, 150, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .step:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(220, 120, 150, 0.18); }
+
+        .step .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            line-height: 1;
+            color: #e77794;
+            margin-bottom: 8px;
+        }
+
+        .step h3 { font-size: 21px; color: #922e4b; margin-bottom: 6px; }
+        .step p { font-size: 15px; color: #6b4a52; }
+
+        /* ---------- Booking ---------- */
+
+        .booking {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid #ffd0dc;
+            border-radius: 34px;
+            padding: 34px;
+            box-shadow: 0 12px 28px rgba(220, 120, 150, 0.12);
+        }
+
+        @media (max-width: 600px) { .booking { padding: 22px 16px; } }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 880px) { .booking-grid { grid-template-columns: 1fr; } }
+
+        .label-title { font-weight: 700; color: #922e4b; margin-bottom: 10px; display: block; }
+
+        .type-switch { display: flex; gap: 10px; margin-bottom: 22px; }
+
+        .type-switch button {
+            flex: 1;
+            padding: 12px;
+            border: 1.5px solid #f8afc1;
+            border-radius: 18px;
+            background: white;
+            color: #922e4b;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .type-switch button.active { background: #df6384; border-color: #df6384; color: white; }
+
+        /* Calendar */
+
+        .calendar { background: #fffafa; border: 1.5px solid #f8afc1; border-radius: 26px; padding: 18px; }
+
+        .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+        .cal-head strong { font-family: 'Playfair Display', serif; font-size: 22px; color: #922e4b; }
+
+        .cal-head button {
+            width: 38px; height: 38px;
+            border: none; border-radius: 50%;
+            background: #e87997; color: white;
+            font-size: 20px; cursor: pointer;
+        }
+
+        .cal-head button:disabled { opacity: 0.3; cursor: default; }
+
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+
+        .cal-grid .dow { font-size: 12px; font-weight: 700; color: #d96d8c; padding: 6px 0; }
+
+        .cal-grid .day {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            font: inherit;
+            font-size: 14px;
+            color: #462b32;
+            cursor: pointer;
+        }
+
+        .cal-grid .day:hover:not(:disabled) { background: #ffe0e9; }
+        .cal-grid .day:disabled { color: #cdbcc0; cursor: default; }
+        .cal-grid .day.today { box-shadow: inset 0 0 0 1.5px #df6384; }
+        .cal-grid .day.selected, .cal-grid .day.selected:hover { background: #df6384; color: white; }
+
+        /* Time slots */
+
+        .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; margin-bottom: 22px; }
+
+        .times button {
+            padding: 11px 0;
+            border: 1.5px solid #f8afc1;
+            border-radius: 16px;
+            background: white;
+            color: #922e4b;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .times button:hover { background: #ffe8ef; }
+        .times button.active { background: #df6384; border-color: #df6384; color: white; }
+        .times .hint { grid-column: 1 / -1; color: #75545c; font-size: 14px; }
+
+        /* Form */
+
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
+
+        .field { display: block; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+
+        .field input {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px 14px;
+            font: inherit;
+            color: #462b32;
+            background: white;
+            border: 1.5px solid #f8afc1;
+            border-radius: 14px;
+        }
+
+        .field input:focus { outline: none; border-color: #df6384; }
+
+        .summary {
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            background: #fff3f6;
+            border-left: 5px solid #e77794;
+            font-size: 15px;
+        }
+
+        .confirm { width: 100%; }
+
+        .message { margin-top: 12px; text-align: center; font-weight: 600; color: #a32f50; min-height: 22px; }
+        .message.ok { color: #1e7a45; }
+        .note { font-size: 12px; color: #75545c; text-align: center; margin-top: 6px; }
+
+        /* ---------- Urgent help ---------- */
+
+        .urgent {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 28px 30px;
+            border-radius: 28px;
+            background: #fff8e8;
+            border: 2px solid #f0c36b;
+        }
+
+        .urgent .icon {
+            flex: none;
+            width: 54px; height: 54px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+            border-radius: 50%;
+            background: #f0c36b;
+            color: #5c3d00;
+        }
+
+        .urgent h3 { font-size: 22px; color: #5c3d00; margin-bottom: 4px; }
+        .urgent p { color: #5c4a22; }
+
+        @media (max-width: 600px) { .urgent { flex-direction: column; } }
+
+        /* ---------- Final banner ---------- */
+
+        .cta {
+            margin: 50px auto;
+            padding: 42px 25px;
+            text-align: center;
+            color: white;
+            border-radius: 34px;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+            box-shadow: 0 12px 28px rgba(223, 99, 132, 0.3);
+        }
+
+        .cta h2 { font-size: clamp(24px, 4vw, 36px); margin-bottom: 8px; }
+        .cta p { max-width: 600px; margin: 0 auto 20px; }
+        .cta .btn { margin: 5px; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="lotus">❀</span>
+            <div class="logo-text">
+                <h2>Flow & Glow</h2>
+                <p>Move easy, shine bright.”</p>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#classes">Classes⌄</a>
+            <a href="therapy.html" class="active">Therapy</a>
+            <a href="about.html">About Us</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            <a href="medical.html">Medical Files</a>
+        </nav>
+
+        <a href="signin.html" class="account-btn"><span>♙</span> My Account</a>
+    </header>
+
+    <main class="therapy">
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <small>THERAPY</small>
+            <h1>Therapy: Supporting Your Mind & Recovery</h1>
+            <p>A structured, judgment-free space to move forward at your own pace.</p>
+            <a href="#booking" class="btn btn-light">Book a Session</a>
+            <a href="contact.html" class="btn btn-outline">Ask a Question</a>
+        </section>
+
+        <div class="wrap">
+
+            <!-- INTRO -->
+
+            <div class="intro-card">
+                Every healing journey looks different. Whether you are working through emotional stress,
+                building daily coping skills, or rebuilding strength and routines during rehabilitation,
+                therapy offers a structured, judgment-free space to move forward at your own pace.
+            </div>
+
+            <!-- TWO JOURNEYS -->
+
+            <section class="section">
+                <h2 class="section-title">How Therapy Can Help</h2>
+
+                <div class="journeys">
+
+                    <div class="journey">
+                        <div class="journey-head">
+                            <div class="badge">♡</div>
+                            <h3>For Your Mental Health Journey</h3>
+                        </div>
+
+                        <div class="point">
+                            <strong>Emotional Support & Clarity</strong>
+                            <span>Talk through anxiety, low mood, burnout, life transitions, or overwhelm with a qualified professional who listens without judgment.</span>
+                        </div>
+
+                        <div class="point">
+                            <strong>Practical Coping Tools</strong>
+                            <span>Learn grounding techniques, boundary-setting, stress management, and thought reframing you can use in everyday moments.</span>
+                        </div>
+
+                        <div class="point">
+                            <strong>Sustainable Habits</strong>
+                            <span>Build steady routines around rest, emotional check-ins, and self-compassion so progress feels realistic rather than forced.</span>
+                        </div>
+                    </div>
+
+                    <div class="journey rehab">
+                        <div class="journey-head">
+                            <div class="badge">✚</div>
+                            <h3>For Those Going Through Rehab</h3>
+                        </div>
+
+                        <div class="point">
+                            <strong>Step-by-Step Rebuilding</strong>
+                            <span>Whether you are recovering physically from an injury/procedure or rebuilding stability in addiction/behavioral recovery, progress happens gradually—one manageable milestone at a time.</span>
+                        </div>
+
+                        <div class="point">
+                            <strong>Navigating Setbacks & Triggers</strong>
+                            <span>Develop clear strategies for tough days, cravings, pain flare-ups, or frustration without letting a hard moment erase your progress.</span>
+                        </div>
+
+                        <div class="point">
+                            <strong>Whole-Person Recovery</strong>
+                            <span>Rehab affects your body, mindset, and daily life all at once; supportive care helps align your physical recovery with emotional resilience.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- WHAT TO EXPECT -->
+
+            <section class="section">
+                <h2 class="section-title">What to Expect When You Reach Out</h2>
+
+                <div class="steps">
+
+                    <div class="step">
+                        <div class="num">01</div>
+                        <h3>A Supportive First Step</h3>
+                        <p>You do not need to have everything figured out before starting sharing where you are right now is enough.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="num">02</div>
+                        <h3>Tailored Guidance</h3>
+                        <p>Care is shaped around your personal goals, comfort level, and pace, rather than a rigid one-size-fits-all checklist.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="num">03</div>
+                        <h3>Consistency Over Perfection</h3>
+                        <p>Showing up regularly matters far more than getting every step right on the first try.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- BOOKING WITH CALENDAR -->
+
+            <section class="section" id="booking">
+                <h2 class="section-title">Book a Session</h2>
+                <p class="section-intro">Choose how you would like to meet, pick a day on the calendar, then a time that suits you.</p>
+
+                <form class="booking" id="booking-form">
+                    <div class="booking-grid">
+
+                        <!-- Left: type and calendar -->
+                        <div>
+                            <span class="label-title">1. Session type</span>
+                            <div class="type-switch" id="type-switch">
+                                <button type="button" data-type="online" class="active">▣ Online</button>
+                                <button type="button" data-type="studio">📍 On Site</button>
+                            </div>
+
+                            <span class="label-title">2. Pick a date</span>
+                            <div class="calendar">
+                                <div class="cal-head">
+                                    <button type="button" id="prev" aria-label="Previous month">‹</button>
+                                    <strong id="month-label"></strong>
+                                    <button type="button" id="next" aria-label="Next month">›</button>
+                                </div>
+                                <div class="cal-grid" id="cal-grid"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right: time and details -->
+                        <div>
+                            <span class="label-title">3. Pick a time</span>
+                            <div class="times" id="times"></div>
+
+                            <span class="label-title">4. Your details</span>
+
+                            <div class="row">
+                                <label class="field">First name
+                                    <input type="text" id="first-name" autocomplete="given-name" required>
+                                </label>
+                                <label class="field">Last name
+                                    <input type="text" id="last-name" autocomplete="family-name" required>
+                                </label>
+                            </div>
+
+                            <label class="field">Email
+                                <input type="email" id="email" autocomplete="email" required>
+                            </label>
+
+                            <div class="summary" id="summary">Choose a date and time to see your booking summary.</div>
+
+                            <button type="submit" class="btn btn-main confirm">Confirm Booking →</button>
+                            <p class="message" id="message" role="status"></p>
+                        </div>
+
+                    </div>
+                </form>
+            </section>
+
+            <!-- URGENT HELP -->
+
+            <section class="section">
+                <div class="urgent">
+                    <div class="icon">!</div>
+                    <div>
+                        <h3>When to Seek Immediate Help</h3>
+                        <p>
+                            If you or someone you know is in immediate danger, experiencing severe distress, or having
+                            thoughts of self-harm or crisis, please reach out to local emergency services or a crisis
+                            helpline in your area right away—website resources cannot replace urgent, live crisis care.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL BANNER -->
+
+            <section class="cta">
+                <h2>Ready to Take the First Step?</h2>
+                <p>Book a session or send us a question. We are here to help you move forward at your own pace.</p>
+                <a href="#booking" class="btn btn-light">Book a Session</a>
+                <a href="contact.html" class="btn btn-outline">Ask a Question</a>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 WellMove. Move • Heal • Thrive.</p>
+    </footer>
+
+    <script>
+    (function () {
+        const byId = (id) => document.getElementById(id);
+
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+
+        // Change these to your real session times
+        const timeSlots = ["09:00", "10:30", "12:00", "14:00", "16:00", "18:00"];
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const firstMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        const lastMonth = new Date(today.getFullYear(), today.getMonth() + 11, 1);
+
+        let viewMonth = new Date(firstMonth);
+        let selectedDate = null;
+        let selectedTime = "";
+        let sessionType = "online";
+
+        function formatDate(date) {
+            return date.toLocaleDateString("en-GB",
+                { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        }
+
+        function showMessage(text, ok) {
+            byId("message").textContent = text;
+            byId("message").className = "message" + (ok ? " ok" : "");
+        }
+
+        // ---------- Session type ----------
+
+        document.querySelectorAll("#type-switch button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                sessionType = button.dataset.type;
+                document.querySelectorAll("#type-switch button").forEach(function (b) {
+                    b.classList.toggle("active", b === button);
+                });
+                updateSummary();
+            });
+        });
+
+        // ---------- Calendar ----------
+
+        function drawCalendar() {
+            const year = viewMonth.getFullYear();
+            const month = viewMonth.getMonth();
+
+            byId("month-label").textContent = monthNames[month] + " " + year;
+            byId("prev").disabled = viewMonth <= firstMonth;
+            byId("next").disabled = viewMonth >= lastMonth;
+
+            const grid = byId("cal-grid");
+            grid.innerHTML = "";
+
+            ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].forEach(function (name) {
+                grid.insertAdjacentHTML("beforeend", '<span class="dow">' + name + "</span>");
+            });
+
+            const start = new Date(year, month, 1).getDay();
+            for (let i = 0; i < start; i++) grid.appendChild(document.createElement("span"));
+
+            const total = new Date(year, month + 1, 0).getDate();
+
+            for (let day = 1; day <= total; day++) {
+                const date = new Date(year, month, day);
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "day";
+                button.textContent = day;
+                button.setAttribute("aria-label", formatDate(date));
+                button.disabled = date < today;
+
+                if (date.getTime() === today.getTime()) button.classList.add("today");
+                if (selectedDate && date.getTime() === selectedDate.getTime()) button.classList.add("selected");
+
+                button.addEventListener("click", function () {
+                    selectedDate = date;
+                    selectedTime = "";
+                    showMessage("");
+                    drawCalendar();
+                    drawTimes();
+                    updateSummary();
+                });
+
+                grid.appendChild(button);
+            }
+        }
+
+        byId("prev").addEventListener("click", function () {
+            viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1);
+            drawCalendar();
+        });
+
+        byId("next").addEventListener("click", function () {
+            viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 1);
+            drawCalendar();
+        });
+
+        // ---------- Time slots ----------
+
+        function drawTimes() {
+            const box = byId("times");
+            box.innerHTML = "";
+
+            if (!selectedDate) {
+                box.innerHTML = '<p class="hint">Pick a date first to see the available times.</p>';
+                return;
+            }
+
+            // If today is selected, hide times that have already passed
+            const now = new Date();
+            const isToday = selectedDate.getTime() === today.getTime();
+
+            const available = timeSlots.filter(function (time) {
+                if (!isToday) return true;
+                const parts = time.split(":");
+                return Number(parts[0]) * 60 + Number(parts[1]) > now.getHours() * 60 + now.getMinutes();
+            });
+
+            if (!available.length) {
+                box.innerHTML = '<p class="hint">No more times today. Please choose another date.</p>';
+                return;
+            }
+
+            available.forEach(function (time) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = time;
+                button.className = time === selectedTime ? "active" : "";
+
+                button.addEventListener("click", function () {
+                    selectedTime = time;
+                    showMessage("");
+                    drawTimes();
+                    updateSummary();
+                });
+
+                box.appendChild(button);
+            });
+        }
+
+        // ---------- Summary ----------
+
+        function updateSummary() {
+            const typeText = sessionType === "online" ? "Online" : "On Site";
+
+            if (!selectedDate) {
+                byId("summary").textContent = "Choose a date and time to see your booking summary.";
+            } else if (!selectedTime) {
+                byId("summary").textContent = "Therapy (" + typeText + ") on " + formatDate(selectedDate) + ". Now choose a time.";
+            } else {
+                byId("summary").textContent = "Therapy (" + typeText + ") on " +
+                    formatDate(selectedDate) + " at " + selectedTime + ".";
+            }
+        }
+
+        // ---------- Submit ----------
+
+        byId("booking-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!selectedDate) return showMessage("Please choose a date on the calendar.");
+            if (!selectedTime) return showMessage("Please choose a time.");
+
+            // Same format as the main booking form on the home page
+            const booking = {
+                className: "therapy",
+                type: sessionType,
+                time: selectedTime,
+                date: formatDate(selectedDate),
+                firstName: byId("first-name").value.trim(),
+                lastName: byId("last-name").value.trim(),
+                email: byId("email").value.trim()
+            };
+
+            // Demo only: saved in this browser, not sent to the studio
+            try {
+                const saved = JSON.parse(localStorage.getItem("fg_bookings")) || [];
+                saved.push(booking);
+                localStorage.setItem("fg_bookings", JSON.stringify(saved));
+            } catch (error) {
+                return showMessage("Your browser could not save the booking.");
+            }
+
+            showMessage("Thank you, " + booking.firstName + "! Your session is saved for " +
+                booking.date + " at " + booking.time + ".", true);
+
+            this.reset();
+            selectedDate = null;
+            selectedTime = "";
+            drawCalendar();
+            drawTimes();
+            updateSummary();
+        });
+
+        drawCalendar();
+        drawTimes();
+    })();
+    </script>
+
+</body>
+</html>

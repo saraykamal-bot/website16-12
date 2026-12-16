@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Files | Flow & Glow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .vault { color: #462b32; }
+        .vault h1, .vault h2, .vault h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        /* ---------- Header banner ---------- */
+
+        .vault-hero {
+            width: 94%;
+            max-width: 1150px;
+            margin: 30px auto 0;
+            padding: 34px 36px;
+            border-radius: 34px;
+            color: white;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+            box-shadow: 0 12px 28px rgba(223, 99, 132, 0.28);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .vault-hero small { letter-spacing: 3px; font-weight: 600; font-size: 12px; opacity: 0.9; }
+        .vault-hero h1 { font-size: clamp(30px, 4.5vw, 46px); margin: 6px 0; line-height: 1.15; }
+        .vault-hero p { max-width: 460px; opacity: 0.95; }
+
+        .stats { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .stat {
+            min-width: 120px;
+            padding: 16px 20px;
+            text-align: center;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .stat strong { display: block; font-size: 26px; font-family: 'Playfair Display', serif; }
+        .stat span { font-size: 13px; opacity: 0.95; }
+
+        /* ---------- Layout ---------- */
+
+        .vault-layout {
+            width: 94%;
+            max-width: 1150px;
+            margin: 28px auto 50px;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .vault-layout { grid-template-columns: 1fr; }
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid #ffd0dc;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(220, 120, 150, 0.08);
+        }
+
+        .upload-box { position: sticky; top: 20px; }
+        @media (max-width: 900px) { .upload-box { position: static; } }
+
+        .box h2 { font-size: 21px; color: #922e4b; margin-bottom: 14px; }
+
+        /* ---------- Upload ---------- */
+
+        .field { display: block; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+
+        .field select,
+        .search input {
+            display: block;
+            width: 100%;
+            margin-top: 7px;
+            padding: 12px 14px;
+            font: inherit;
+            color: #462b32;
+            background: white;
+            border: 1.5px solid #f8afc1;
+            border-radius: 14px;
+        }
+
+        .drop-zone {
+            display: block;
+            text-align: center;
+            padding: 30px 16px;
+            border: 2px dashed #f18ca7;
+            border-radius: 22px;
+            background: #fffafa;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover { background: #ffe8ef; transform: scale(1.01); }
+        .drop-zone .icon {
+            width: 58px; height: 58px; margin: 0 auto 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; color: white; border-radius: 50%;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+        }
+        .drop-zone strong { display: block; font-size: 16px; }
+        .drop-zone small { display: block; margin-top: 4px; color: #75545c; font-size: 13px; }
+        .drop-zone input { display: none; }
+
+        .message { margin-top: 12px; font-weight: 600; font-size: 14px; color: #a32f50; text-align: center; min-height: 20px; }
+        .message.ok { color: #1e7a45; }
+
+        .privacy {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: #fff3f6;
+            font-size: 13px;
+            color: #75545c;
+        }
+
+        /* ---------- Toolbar ---------- */
+
+        .toolbar {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .search { flex: 1; min-width: 200px; }
+        .search input { margin-top: 0; }
+
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .filters button {
+            padding: 8px 16px;
+            border: 1.5px solid #f8afc1;
+            border-radius: 22px;
+            background: white;
+            color: #922e4b;
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filters button:hover { background: #ffe8ef; }
+        .filters button.active { background: #df6384; border-color: #df6384; color: white; }
+        .filters .count { opacity: 0.75; margin-left: 4px; font-size: 12px; }
+
+        /* ---------- File cards ---------- */
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .file-card {
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .file-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(220, 120, 150, 0.16); }
+
+        .preview {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff0f4, #ffe0e9);
+            color: #df6384;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .preview img { width: 100%; height: 100%; object-fit: cover; }
+
+        .file-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+
+        .badge {
+            align-self: flex-start;
+            padding: 3px 12px;
+            border-radius: 14px;
+            background: #ffe0e9;
+            color: #df6384;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-meta { font-size: 13px; color: #75545c; margin: 2px 0 12px; }
+
+        .file-actions { display: flex; gap: 8px; margin-top: auto; }
+
+        .file-actions button {
+            flex: 1;
+            padding: 8px 0;
+            border: 1.5px solid #f8afc1;
+            border-radius: 18px;
+            background: white;
+            color: #df6384;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .file-actions button:hover { background: #ffe0e9; }
+        .file-actions .danger { color: #a32f50; }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 20px;
+            border: 2px dashed #f8afc1;
+            border-radius: 24px;
+            color: #75545c;
+        }
+
+        .empty .big { font-size: 40px; color: #e77794; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="lotus">❀</span>
+            <div class="logo-text">
+                <h2>Flow & Glow</h2>
+                <p>Move easy, shine bright.”</p>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="index.html#classes">Classes⌄</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="about.html">About Us</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="medical.html">Medical Files</a>
+</nav>
+
+        <a href="signin.html" class="account-btn"><span>♙</span> My Account</a>
+    </header>
+
+    <main class="vault">
+
+        <!-- BANNER WITH STATS -->
+
+        <section class="vault-hero">
+            <div>
+                <small>YOUR HEALTH RECORD</small>
+                <h1>My Medical Files</h1>
+                <p>Keep your reports, scans and prescriptions in one place so your therapist can prepare for your session.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><strong id="stat-total">0</strong><span>Files</span></div>
+                <div class="stat"><strong id="stat-size">0 KB</strong><span>Total size</span></div>
+                <div class="stat"><strong id="stat-last">–</strong><span>Last upload</span></div>
+            </div>
+        </section>
+
+        <div class="vault-layout">
+
+            <!-- LEFT: UPLOAD -->
+
+            <aside class="box upload-box">
+                <h2>Add a file</h2>
+
+                <label class="field">File type
+                    <select id="file-category">
+                        <option>Medical report</option>
+                        <option>X-ray / MRI / Scan</option>
+                        <option>Prescription</option>
+                        <option>Lab results</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label class="drop-zone" id="drop-zone">
+                    <div class="icon">⇪</div>
+                    <strong>Choose files or drag them here</strong>
+                    <small>PDF, JPG, PNG, Word · max 10 MB each</small>
+                    <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                </label>
+
+                <p class="message" id="message" role="status"></p>
+
+                <div class="privacy">
+                    🔒 Demo only: files are kept in this browser and are not sent to the studio.
+                </div>
+            </aside>
+
+            <!-- RIGHT: FILES -->
+
+            <section class="box">
+                <h2>Your files</h2>
+
+                <div class="toolbar">
+                    <div class="search">
+                        <input type="search" id="search" placeholder="Search by file name…" aria-label="Search files">
+                    </div>
+                </div>
+
+                <div class="filters" id="filters"></div>
+
+                <div class="file-grid" id="file-grid"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 WellMove. Move • Heal • Thrive.</p>
+    </footer>
+
+    <script>
+    (function () {
+        const MAX_SIZE = 10 * 1024 * 1024;
+        const CATEGORIES = ["All", "Medical report", "X-ray / MRI / Scan", "Prescription", "Lab results", "Other"];
+        const byId = (id) => document.getElementById(id);
+
+        let db;
+        let allFiles = [];
+        let activeFilter = "All";
+        let objectUrls = [];
+
+        // Files are stored in the browser (IndexedDB) so they stay after a refresh
+        const request = indexedDB.open("fg_medical_files", 1);
+
+        request.onupgradeneeded = function () {
+            request.result.createObjectStore("files", { keyPath: "id", autoIncrement: true });
+        };
+        request.onsuccess = function () { db = request.result; loadFiles(); };
+        request.onerror = function () { showMessage("Your browser could not open file storage."); };
+
+        function store(mode) {
+            return db.transaction("files", mode).objectStore("files");
+        }
+
+        function showMessage(text, ok) {
+            byId("message").textContent = text;
+            byId("message").className = "message" + (ok ? " ok" : "");
+        }
+
+        function formatSize(bytes) {
+            if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+            return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+        }
+
+        function extension(name) {
+            const parts = name.split(".");
+            return parts.length > 1 ? parts.pop().toUpperCase() : "FILE";
+        }
+
+        // ---------- Load and save ----------
+
+        function loadFiles() {
+            store("readonly").getAll().onsuccess = function (event) {
+                allFiles = event.target.result;
+                render();
+            };
+        }
+
+        function saveFiles(fileList) {
+            const category = byId("file-category").value;
+            const files = Array.from(fileList);
+            let added = 0, rejected = 0;
+
+            const tx = db.transaction("files", "readwrite");
+            const objects = tx.objectStore("files");
+
+            files.forEach(function (file) {
+                if (file.size > MAX_SIZE) { rejected++; return; }
+                objects.add({
+                    name: file.name,
+                    size: file.size,
+                    category: category,
+                    added: new Date().toISOString(),
+                    blob: file
+                });
+                added++;
+            });
+
+            tx.oncomplete = function () {
+                if (rejected) showMessage(rejected + " file(s) are over 10 MB and were not added.");
+                else if (added) showMessage(added + " file(s) added.", true);
+                loadFiles();
+            };
+        }
+
+        function removeFile(id) {
+            if (!confirm("Remove this file from your medical file?")) return;
+            store("readwrite").delete(id).onsuccess = loadFiles;
+        }
+
+        // ---------- Display ----------
+
+        function render() {
+            // Banner numbers
+            const total = allFiles.reduce((sum, f) => sum + f.size, 0);
+            byId("stat-total").textContent = allFiles.length;
+            byId("stat-size").textContent = allFiles.length ? formatSize(total) : "0 KB";
+
+            const latest = allFiles.reduce(function (last, f) {
+                return !last || f.added > last ? f.added : last;
+            }, null);
+            byId("stat-last").textContent = latest
+                ? new Date(latest).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+                : "–";
+
+            drawFilters();
+            drawFiles();
+        }
+
+        function drawFilters() {
+            const box = byId("filters");
+            box.innerHTML = "";
+
+            CATEGORIES.forEach(function (name) {
+                const count = name === "All"
+                    ? allFiles.length
+                    : allFiles.filter((f) => f.category === name).length;
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = name === activeFilter ? "active" : "";
+                button.innerHTML = name + '<span class="count">' + count + "</span>";
+
+                button.addEventListener("click", function () {
+                    activeFilter = name;
+                    render();
+                });
+
+                box.appendChild(button);
+            });
+        }
+
+        function drawFiles() {
+            const grid = byId("file-grid");
+            const term = byId("search").value.trim().toLowerCase();
+
+            objectUrls.forEach((url) => URL.revokeObjectURL(url));
+            objectUrls = [];
+            grid.innerHTML = "";
+
+            const shown = allFiles
+                .filter((f) => activeFilter === "All" || f.category === activeFilter)
+                .filter((f) => f.name.toLowerCase().includes(term))
+                .sort((a, b) => (a.added < b.added ? 1 : -1));
+
+            if (!shown.length) {
+                grid.innerHTML = allFiles.length
+                    ? '<div class="empty"><div class="big">⌕</div>No files match your search.</div>'
+                    : '<div class="empty"><div class="big">❀</div><strong>No files yet</strong><br>Add your first report or scan from the panel.</div>';
+                return;
+            }
+
+            shown.forEach(function (file) {
+                const url = URL.createObjectURL(file.blob);
+                objectUrls.push(url);
+
+                const isImage = file.blob.type && file.blob.type.startsWith("image/");
+                const date = new Date(file.added).toLocaleDateString("en-GB",
+                    { day: "numeric", month: "short", year: "numeric" });
+
+                const card = document.createElement("article");
+                card.className = "file-card";
+                card.innerHTML =
+                    '<div class="preview"></div>' +
+                    '<div class="file-body">' +
+                        '<span class="badge"></span>' +
+                        '<div class="file-name"></div>' +
+                        '<div class="file-meta"></div>' +
+                        '<div class="file-actions">' +
+                            '<button type="button" data-a="view">View</button>' +
+                            '<button type="button" data-a="download">Save</button>' +
+                            '<button type="button" data-a="remove" class="danger">Remove</button>' +
+                        "</div>" +
+                    "</div>";
+
+                const preview = card.querySelector(".preview");
+                if (isImage) {
+                    const img = document.createElement("img");
+                    img.src = url;
+                    img.alt = file.name;
+                    preview.appendChild(img);
+                } else {
+                    preview.textContent = extension(file.name);
+                }
+
+                card.querySelector(".badge").textContent = file.category;
+                card.querySelector(".file-name").textContent = file.name;
+                card.querySelector(".file-name").title = file.name;
+                card.querySelector(".file-meta").textContent = formatSize(file.size) + " • " + date;
+
+                card.querySelector('[data-a="view"]').addEventListener("click", function () {
+                    window.open(url, "_blank");
+                });
+
+                card.querySelector('[data-a="download"]').addEventListener("click", function () {
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = file.name;
+                    link.click();
+                });
+
+                card.querySelector('[data-a="remove"]').addEventListener("click", function () {
+                    removeFile(file.id);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ---------- Events ----------
+
+        const zone = byId("drop-zone");
+
+        byId("file-input").addEventListener("change", function (event) {
+            saveFiles(event.target.files);
+            event.target.value = "";
+        });
+
+        ["dragenter", "dragover"].forEach(function (name) {
+            zone.addEventListener(name, function (event) {
+                event.preventDefault();
+                zone.classList.add("dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(function (name) {
+            zone.addEventListener(name, function (event) {
+                event.preventDefault();
+                zone.classList.remove("dragover");
+            });
+        });
+
+        zone.addEventListener("drop", function (event) {
+            saveFiles(event.dataTransfer.files);
+        });
+
+        byId("search").addEventListener("input", drawFiles);
+    })();
+    </script>
+
+</body>
+</html>

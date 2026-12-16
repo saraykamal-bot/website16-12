@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Flow & Glow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .blog { color: #462b32; line-height: 1.7; }
+        .blog h1, .blog h2, .blog h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .wrap { width: 94%; max-width: 1150px; margin: 0 auto; }
+
+        /* ---------- Title ---------- */
+
+        .blog-title { text-align: center; padding: 45px 0 25px; }
+        .blog-title small { letter-spacing: 3px; font-weight: 600; font-size: 13px; color: #df6384; }
+        .blog-title h1 { font-size: clamp(34px, 5vw, 54px); color: #922e4b; margin: 6px 0; }
+        .blog-title p { color: #75545c; max-width: 560px; margin: 0 auto; }
+
+        /* ---------- Featured article ---------- */
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 34px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(220, 120, 150, 0.14);
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 800px) { .featured { grid-template-columns: 1fr; } }
+
+        .featured-img {
+            min-height: 320px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .featured-body { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; }
+        .featured-body .label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #df6384; margin-bottom: 10px; }
+        .featured-body h2 { font-size: clamp(26px, 3.4vw, 36px); color: #922e4b; line-height: 1.2; margin-bottom: 12px; }
+        .featured-body p { color: #75545c; margin-bottom: 20px; }
+
+        /* ---------- Filters ---------- */
+
+        .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+
+        .filters button {
+            padding: 10px 22px;
+            border: 1.5px solid #f8afc1;
+            border-radius: 25px;
+            background: white;
+            color: #922e4b;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .filters button:hover { background: #ffe8ef; }
+        .filters button.active { background: #df6384; border-color: #df6384; color: white; }
+
+        /* ---------- Article grid ---------- */
+
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .post {
+            background: white;
+            border: 1.5px solid #ffd0dc;
+            border-radius: 26px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .post:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(220, 120, 150, 0.2); }
+
+        .post-img {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .post-img .chip {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 4px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #df6384;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .post-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+        .post-body h3 { font-size: 21px; color: #922e4b; line-height: 1.25; margin-bottom: 8px; }
+        .post-body p { font-size: 15px; color: #75545c; margin-bottom: 14px; }
+
+        .post-foot {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #75545c;
+        }
+
+        .post-foot b { color: #df6384; }
+
+        .no-posts { grid-column: 1 / -1; text-align: center; padding: 40px; color: #75545c; }
+
+        /* ---------- Buttons ---------- */
+
+        .btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 13px 32px;
+            border: none;
+            border-radius: 32px;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-main { background: linear-gradient(135deg, #f18ca7, #df6384); color: white; }
+        .btn-light { background: white; color: #df6384; }
+        .btn-outline { border: 2px solid white; color: white; }
+        .btn:hover { opacity: 0.92; }
+
+        /* ---------- Reading window ---------- */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(70, 20, 40, 0.55);
+        }
+
+        .modal.open { display: flex; }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-img { height: 240px; background-size: cover; background-position: center; }
+        .modal-body { padding: 28px 32px 34px; }
+        .modal-body .chip { display: inline-block; padding: 4px 14px; border-radius: 16px; background: #ffe0e9; color: #df6384; font-size: 13px; font-weight: 700; }
+        .modal-body h2 { font-size: clamp(26px, 4vw, 34px); color: #922e4b; line-height: 1.2; margin: 10px 0 4px; }
+        .modal-body .meta { font-size: 13px; color: #75545c; margin-bottom: 16px; }
+        .modal-body p + p { margin-top: 12px; }
+
+        .tip {
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: #fff3f6;
+            border-left: 5px solid #e77794;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            color: #922e4b;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* ---------- Call to action ---------- */
+
+        .cta {
+            width: 94%;
+            max-width: 1150px;
+            margin: 55px auto 50px;
+            padding: 42px 25px;
+            text-align: center;
+            color: white;
+            border-radius: 34px;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+            box-shadow: 0 12px 28px rgba(223, 99, 132, 0.3);
+        }
+
+        .cta h2 { font-size: clamp(24px, 4vw, 36px); margin-bottom: 8px; }
+        .cta p { margin-bottom: 20px; }
+        .cta .btn { margin: 5px; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="lotus">❀</span>
+            <div class="logo-text">
+                <h2>Flow & Glow</h2>
+                <p>Move easy, shine bright.”</p>
+            </div>
+        </a>
+
+         <nav class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="index.html#classes">Classes⌄</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="about.html">About Us</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="medical.html">Medical Files</a>
+
+        </nav>
+
+        <a href="signin.html" class="account-btn"><span>♙</span> My Account</a>
+    </header>
+
+    <main class="blog">
+
+        <div class="wrap">
+
+            <!-- TITLE -->
+
+            <section class="blog-title">
+                <small>THE FLOW & GLOW BLOG</small>
+                <h1>Tips for Moving Well</h1>
+                <p>Simple ideas on Pilates, yoga and recovery to help you feel stronger every day.</p>
+            </section>
+
+            <!-- FEATURED ARTICLE -->
+
+            <section class="featured" id="featured"></section>
+
+            <!-- FILTERS -->
+
+            <div class="filters" id="filters"></div>
+
+            <!-- ARTICLES -->
+
+            <section class="posts" id="posts"></section>
+
+        </div>
+
+        <!-- CALL TO ACTION -->
+
+        <section class="cta">
+            <h2>Ready to Start Moving?</h2>
+            <p>Book an online or in-studio class and put these ideas into practice.</p>
+            <a href="index.html#booking" class="btn btn-light">Book a Class</a>
+            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+        </section>
+
+    </main>
+
+    <!-- READING WINDOW -->
+
+    <div class="modal" id="modal" aria-hidden="true">
+        <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close article">✕</button>
+            <div class="modal-img" id="modal-img"></div>
+            <div class="modal-body">
+                <span class="chip" id="modal-chip"></span>
+                <h2 id="modal-title"></h2>
+                <p class="meta" id="modal-meta"></p>
+                <div id="modal-text"></div>
+                <div class="tip" id="modal-tip"></div>
+            </div>
+        </article>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 WellMove. Move • Heal • Thrive.</p>
+    </footer>
+
+    <script>
+    (function () {
+        const byId = (id) => document.getElementById(id);
+
+        // Your articles. Edit the text or add a new one here.
+        const posts = [
+            {
+                category: "Pilates",
+                title: "Why Your Core Is Only Half the Story",
+                time: "3 min read",
+                image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900",
+                summary: "Core strength is the heart of Pilates, but good posture also depends on your breathing, hips and shoulders.",
+                text: [
+                    "A strong core supports your spine, yet it works best when the muscles around it are balanced. Controlled breathing helps you engage the deep muscles that hold you upright without tension.",
+                    "Your hips and shoulders matter just as much. If they are stiff, your core has to work harder and your posture suffers."
+                ],
+                tip: "Try this: start each day with a few slow breaths, drawing the belly gently in as you exhale."
+            },
+            {
+                category: "Yoga",
+                title: "Five Minutes of Yoga for a Busy Day",
+                time: "2 min read",
+                image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+                summary: "You don't need a full class to feel calmer. A short, gentle sequence can reset your body and mind.",
+                text: [
+                    "Begin with a few deep breaths, then move through cat-cow, a forward fold and a gentle twist. Hold each pose for a few breaths without forcing anything.",
+                    "Doing this at your desk or before bed is an easy way to build a daily routine."
+                ],
+                tip: "Try this: set a five-minute timer and focus only on your breathing."
+            },
+            {
+                category: "Recovery",
+                title: "Returning to Movement After an Injury",
+                time: "4 min read",
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900",
+                summary: "Getting back to exercise works best when it is gradual and guided by a professional.",
+                text: [
+                    "Rushing back can slow your recovery. A physical therapist can assess what your body is ready for and build a plan that increases the load step by step.",
+                    "Share your medical reports with us before your first session so we can prepare a plan that suits you."
+                ],
+                tip: "Tip: upload your reports from the Medical Files page before your first visit."
+            },
+            {
+                category: "Wellness",
+                title: "Building a Routine You Can Keep",
+                time: "3 min read",
+                image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&sat=-30",
+                summary: "Consistency matters more than intensity. Choose a schedule that fits your real life.",
+                text: [
+                    "Pick fixed days and times, and mix in-studio and online sessions so a busy week never breaks your habit.",
+                    "Celebrate small wins, such as an extra stretch or a longer hold, instead of waiting for big results."
+                ],
+                tip: "Try this: book your next class right after you finish one."
+            }
+        ];
+
+        const categories = ["All", "Pilates", "Yoga", "Recovery", "Wellness"];
+        let activeFilter = "All";
+
+        // ---------- Featured article (the first one) ----------
+
+        function drawFeatured() {
+            const post = posts[0];
+            const box = byId("featured");
+
+            box.innerHTML =
+                '<div class="featured-img"></div>' +
+                '<div class="featured-body">' +
+                    '<span class="label">FEATURED ARTICLE</span>' +
+                    "<h2></h2>" +
+                    "<p></p>" +
+                    '<button type="button" class="btn btn-main">Read Article →</button>' +
+                "</div>";
+
+            box.querySelector(".featured-img").style.backgroundImage = "url('" + post.image + "')";
+            box.querySelector("h2").textContent = post.title;
+            box.querySelector("p").textContent = post.summary;
+            box.querySelector("button").addEventListener("click", function () { openPost(post); });
+        }
+
+        // ---------- Filters ----------
+
+        function drawFilters() {
+            const box = byId("filters");
+            box.innerHTML = "";
+
+            categories.forEach(function (name) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = name;
+                button.className = name === activeFilter ? "active" : "";
+
+                button.addEventListener("click", function () {
+                    activeFilter = name;
+                    drawFilters();
+                    drawPosts();
+                });
+
+                box.appendChild(button);
+            });
+        }
+
+        // ---------- Article cards ----------
+
+        function drawPosts() {
+            const grid = byId("posts");
+            grid.innerHTML = "";
+
+            const shown = posts.filter((p) => activeFilter === "All" || p.category === activeFilter);
+
+            if (!shown.length) {
+                grid.innerHTML = '<p class="no-posts">No articles in this category yet.</p>';
+                return;
+            }
+
+            shown.forEach(function (post) {
+                const card = document.createElement("article");
+                card.className = "post";
+                card.tabIndex = 0;
+                card.innerHTML =
+                    '<div class="post-img"><span class="chip"></span></div>' +
+                    '<div class="post-body">' +
+                        "<h3></h3>" +
+                        "<p></p>" +
+                        '<div class="post-foot"><span></span><b>Read →</b></div>' +
+                    "</div>";
+
+                card.querySelector(".post-img").style.backgroundImage = "url('" + post.image + "')";
+                card.querySelector(".chip").textContent = post.category;
+                card.querySelector("h3").textContent = post.title;
+                card.querySelector("p").textContent = post.summary;
+                card.querySelector(".post-foot span").textContent = post.time;
+
+                card.addEventListener("click", function () { openPost(post); });
+                card.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter") openPost(post);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ---------- Reading window ----------
+
+        const modal = byId("modal");
+
+        function openPost(post) {
+            byId("modal-img").style.backgroundImage = "url('" + post.image + "')";
+            byId("modal-chip").textContent = post.category;
+            byId("modal-title").textContent = post.title;
+            byId("modal-meta").textContent = post.time + " • Flow & Glow team";
+            byId("modal-tip").textContent = post.tip;
+
+            const text = byId("modal-text");
+            text.innerHTML = "";
+            post.text.forEach(function (paragraph) {
+                const p = document.createElement("p");
+                p.textContent = paragraph;
+                text.appendChild(p);
+            });
+
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePost() {
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        byId("modal-close").addEventListener("click", closePost);
+
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) closePost();   // click outside the card
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closePost();
+        });
+
+        drawFeatured();
+        drawFilters();
+        drawPosts();
+    })();
+    </script>
+
+</body>
+</html>
